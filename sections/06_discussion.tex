@@ -1,0 +1,94 @@
+% =============================================================================
+% Section 6: Discussion
+% =============================================================================
+\section{Discussion}
+
+% -----------------------------------------------------------------------------
+% Discussion Slide 1: Authors' Conclusions
+% -----------------------------------------------------------------------------
+\begin{frame}{Discussion (1/3): Authors' Conclusions}
+  \vspace{-0.22cm}
+  \begin{cardbox}[navyprimary]{1. Subcritical, Not Supercritical}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Across 10 models, 1,000 rounds, and 13 interventions, closed-loop multi-LLM chats do not sustain open-ended creativity.
+      \item They behave like Turing's struck piano string (relaxing back into a narrow energy well), not a supercritical nuclear pile.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.12em}
+  \begin{cardbox}[crimsonwarn]{2. Model Collapse Starts at Inference Time}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Prior work blamed collapse on retraining models on synthetic data.
+      \item This paper shows collapse already occurs \textbf{at inference time} with fixed weights: synthetic corpora are pre-contracted before retraining even begins.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.12em}
+  \begin{cardbox}[tealaccent]{3. Open Direction: Formal Theory}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Information-theoretic bounds (data processing inequality, Fisher-information decay) offer analogies, but a formal theory of semantic contraction in LLMs is still missing.
+    \end{itemize}
+  \end{cardbox}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Discussion Slide 2: Why I Chose This Paper
+% -----------------------------------------------------------------------------
+\begin{frame}{Discussion (2/3): Why Present This Paper?}
+  \vspace{-0.22cm}
+  \begin{cardbox}[amberaccent]{1. Single-Turn Benchmarks Hide Long-Horizon Failure}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Pushing single-turn scores up a few points misses what happens in unattended loops: all 10 tested models collapse over 200--1,000 rounds, and diversity RL breaks into gibberish.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.1em}
+  \begin{cardbox}[navyprimary]{2. AI Governance Over Blind Speed (APEC \& G20, Late 2026)}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item \textbf{APEC 2026 (Shenzhen)} stressed ``safe deployment and responsible application of AI''; \textbf{G20 2026 (Miami, Dec 2026)} saw leaders warn of rogue AI agents and ``AI catastrophes.''
+      \item \textbf{What this paper adds}: Even with benign prompts and no tools, multi-LLM loops silently lock into narrow habits that prompts, steering ($-$58\% sycophancy), and uncensored weights fail to break.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.1em}
+  \begin{cardbox}[tealaccent]{3. Finding the Mechanism $>$ +2\% on a Leaderboard}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Tracing collapse to inference-time recursion and induction heads shows \textit{why} prompt-level guardrails fail when multi-agent systems run without external checks.
+    \end{itemize}
+  \end{cardbox}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Discussion Slide 3: Implications for AI + DB Semantic Operators
+% -----------------------------------------------------------------------------
+\begin{frame}{Discussion (3/3): Takeaways for AI + DB Semantic Operators}
+  \vspace{-0.22cm}
+  \begin{cardbox}[crimsonwarn]{1. Do Not Chain Un-Grounded Semantic Operators}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Letting LLM operators (\texttt{SEM\_MAP}, \texttt{SEM\_SUMMARIZE}) iteratively rewrite each other's outputs without fresh table reads creates a closed loop that narrows meaning.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.1em}
+  \begin{cardbox}[navyprimary]{2. Anchor Every Operator to Schemas, Indexes \& Deterministic Checks}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Pure LLM-to-LLM loops cannot self-correct; semantic operators (\texttt{SEM\_FILTER}, \texttt{SEM\_JOIN}) should stay grounded in relational schemas, exact predicates, and SQL/code verification.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.1em}
+  \begin{cardbox}[tealaccent]{3. Guard Against Tail-Tuple Loss in \texttt{SEM\_AGG} / \texttt{SEM\_CLUSTER}}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{2pt}
+      \item Induction heads amplify frequent patterns and erode rare tail tokens; multi-pass LLM aggregation risks dropping minority groups or edge-case tuples unless stratified or audited.
+    \end{itemize}
+  \end{cardbox}
+\end{frame}
