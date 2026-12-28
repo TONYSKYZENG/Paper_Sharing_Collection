@@ -1,0 +1,242 @@
+% =============================================================================
+% Section 2: Background
+% =============================================================================
+\section{Background}
+
+% -----------------------------------------------------------------------------
+% Background Slide 1: Semantic Chain Reaction v.s. Semantic Collapse (NO mention of LLM)
+% -----------------------------------------------------------------------------
+\begin{frame}{Semantic Chain Reaction v.s. Semantic Collapse}
+  \vspace{-0.28cm}
+  % Seed banner with uss_ent.png
+  \begin{tcolorbox}[
+    enhanced,
+    colback=ambersoft,
+    colframe=amberaccent!50,
+    boxrule=0.6pt,
+    arc=3pt,
+    left=6pt, right=8pt, top=3pt, bottom=3pt, boxsep=1pt
+  ]
+    \begin{minipage}{0.14\textwidth}
+      \includegraphics[height=0.82cm]{images/uss_ent.png}
+    \end{minipage}%
+    \begin{minipage}{0.85\textwidth}
+      \small\textbf{\color{amberaccent}Seed Idea ($I_0$):} \textbf{``Let's build a star ship!''} \quad
+      \footnotesize\color{slateink}How does the conversation grow?
+    \end{minipage}
+  \end{tcolorbox}
+
+  \vspace{-0.05cm}
+  \begin{columns}[T, totalwidth=\textwidth]
+    % Left: Semantic Chain Reaction
+    \begin{column}{0.485\textwidth}
+      \begin{cardbox}[tealaccent]{Semantic Chain Reaction}
+        \centering
+        \begin{tikzpicture}[
+          scale=0.72, transform shape,
+          seed/.style={circle, fill=amberaccent, text=white, font=\scriptsize\bfseries, minimum size=0.65cm, inner sep=1pt},
+          l1/.style={circle, fill=tealaccent, text=white, font=\scriptsize\bfseries, minimum size=0.56cm, inner sep=1pt},
+          lbl/.style={font=\scriptsize, text=tealaccent!85!black, align=left},
+          arr/.style={-{Stealth[length=4pt]}, thick, tealaccent!85}
+        ]
+          % Expanding semantic frontier
+          \draw[dashed, tealaccent!30, fill=tealsoft!45] (0,0) circle (2.05cm);
+
+          % Seed + 3 concrete branches
+          \node[seed] (I0) at (0,0) {$I_0$};
+          \node[l1] (I1) at (140:1.35) {$I_1$};
+          \node[l1] (I2) at (25:1.35) {$I_2$};
+          \node[l1] (I3) at (-90:1.35) {$I_3$};
+
+          \draw[arr] (I0) -- (I1);
+          \draw[arr] (I0) -- (I2);
+          \draw[arr] (I0) -- (I3);
+
+          \node[lbl, anchor=east] at ($(I1)+(-0.35, 0.1)$) {\textbf{Propulsion}\\Warp core};
+          \node[lbl, anchor=west] at ($(I2)+(0.35, 0.1)$) {\textbf{Structure}\\Saucer hull};
+          \node[lbl, anchor=north] at ($(I3)+(0, -0.32)$) {\textbf{Navigation}: Deflector};
+        \end{tikzpicture}
+
+        \vspace{0.2em}
+        \raggedright\scriptsize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item[$I_1$] \textbf{Propulsion}: Antimatter warp core \& twin nacelles
+          \item[$I_2$] \textbf{Hull \& Crew}: Saucer hull, bridge \& life support
+          \item[$I_3$] \textbf{Navigation}: Deflector dish \& subspace sensors
+        \end{itemize}
+      \end{cardbox}
+    \end{column}
+
+    % Right: Semantic Collapse
+    \begin{column}{0.485\textwidth}
+      \begin{cardbox}[crimsonwarn]{Semantic Collapse}
+        \centering
+        \begin{tikzpicture}[
+          scale=0.72, transform shape,
+          seed/.style={circle, fill=amberaccent, text=white, font=\scriptsize\bfseries, minimum size=0.65cm, inner sep=1pt},
+          nodec/.style={circle, fill=crimsonwarn!85, text=white, font=\scriptsize\bfseries, minimum size=0.52cm, inner sep=1pt},
+          arr/.style={-{Stealth[length=4pt]}, thick, crimsonwarn!85}
+        ]
+          % Outer boundary vs narrow attractor basin
+          \draw[dashed, bordergray] (0,0) circle (2.05cm);
+          \draw[thick, crimsonwarn!50, fill=crimsonsoft!75] (0.25,0.15) circle (1.0cm);
+
+          % Seed + 3 converging nodes
+          \node[seed] (S0) at (-1.35, -0.85) {$I_0$};
+          \node[nodec] (S1) at (-0.35, 0.65) {$I_1$};
+          \node[nodec] (S2) at (0.85, 0.45) {$I_2$};
+          \node[nodec] (S3) at (0.35, -0.45) {$I_3$};
+
+          \draw[arr] (S0) to[bend left=18] (S1);
+          \draw[arr] (S1) to[bend left=22] (S2);
+          \draw[arr] (S2) to[bend left=22] (S3);
+          \draw[arr, dashed] (S3) to[bend left=22] (S1);
+
+          \node[font=\tiny\bfseries, text=crimsonwarn, anchor=north] at (0, -2.18) {Same meaning, different synonyms};
+        \end{tikzpicture}
+
+        \vspace{0.2em}
+        \raggedright\scriptsize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item[$I_1$] ``A \textbf{vessel} sailing among the \textbf{stars}''
+          \item[$I_2$] ``A \textbf{celestial ark} navigating the \textbf{cosmos}''
+          \item[$I_3$] ``An \textbf{astral craft} gliding through \textbf{starlight}''
+        \end{itemize}
+      \end{cardbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Background Slide 2: Semantic Chain Reaction v.s. Semantic Collapse (Ada Lovelace & Alan Turing)
+% -----------------------------------------------------------------------------
+\begin{frame}{Semantic Chain Reaction v.s. Semantic Collapse}
+  \vspace{-0.22cm}
+  \begin{columns}[T, totalwidth=\textwidth]
+    % Left: Ada Lovelace (1843)
+    \begin{column}{0.45\textwidth}
+      \begin{cardbox}[navyprimary]{Ada Lovelace (1843)}
+        \footnotesize
+        On Babbage's Analytical Engine:
+        \vspace{0.2em}
+        \begin{plainnote}[navyprimary]
+          \footnotesize\itshape
+          ``The Analytical Engine has no pretensions whatever to \textbf{originate anything}. It can do whatever we know how to order it to perform.''
+        \end{plainnote}
+        \vspace{0.25em}
+        \textbf{In our starship example:} \\
+        A machine only follows what we tell it. It will not invent a warp core or hull on its own.
+      \end{cardbox}
+    \end{column}
+
+    % Right: Alan Turing (1950)
+    \begin{column}{0.52\textwidth}
+      \begin{cardbox}[tealaccent]{Alan Turing (1950)}
+        \footnotesize
+        If we ``inject'' an idea into a machine, what happens next?
+
+        \vspace{0.2em}
+        \begin{tcolorbox}[enhanced, colback=crimsonsoft, colframe=crimsonwarn!45, boxrule=0.5pt, arc=2pt, left=8pt, right=8pt, top=4pt, bottom=4pt, boxsep=1pt]
+          \footnotesize
+          \textit{``Like a \textbf{piano string struck by a hammer}''}: it rings once and goes quiet. \\
+          \textbf{$\to$} Stuck repeating \textit{star} and \textit{ship}, going nowhere.
+        \end{tcolorbox}
+
+        \vspace{0.15em}
+        \begin{tcolorbox}[enhanced, colback=tealsoft, colframe=tealaccent!55, boxrule=0.5pt, arc=2pt, left=8pt, right=8pt, top=4pt, bottom=4pt, boxsep=1pt]
+          \footnotesize
+          \textit{``Like an incoming neutron in a \textbf{supercritical nuclear pile}''}: one idea sparks a growing chain of new ones. \\
+          \textbf{$\to$} Branches out into warp core, saucer hull, and sensors.
+        \end{tcolorbox}
+      \end{cardbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.15em}
+
+  % Bottom: The Open Question
+  \begin{warnbox}[amberaccent]{The Open Question}
+    \footnotesize
+    Turing left this open: \textbf{Can a machine spark a chain reaction of new ideas, or does it just fade out?}
+  \end{warnbox}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Background Slide 3: How about multi-LLM
+% -----------------------------------------------------------------------------
+\begin{frame}{How about multi-LLM}{Architecture and open-ended task}
+  \vspace{-0.25cm}
+  \begin{columns}[T, totalwidth=\textwidth]
+    % Left: Graphical example of multi-LLM
+    \begin{column}{0.46\textwidth}
+      \begin{cardbox}[navyprimary]{Closed-Loop Multi-LLM System}
+        \centering
+        \begin{tikzpicture}[
+          scale=0.62, transform shape,
+          agent/.style={draw=navyprimary, fill=white, rounded corners=4pt, thick, text width=1.95cm, align=center, inner xsep=4pt, inner ysep=3pt, font=\scriptsize\bfseries},
+          pool/.style={draw=tealaccent, fill=tealsoft, rounded corners=4pt, dashed, thick, text width=3.35cm, align=center, inner xsep=4pt, inner ysep=3pt, font=\scriptsize},
+          msg/.style={-{Stealth[length=4pt]}, thick, navyprimary!80}
+        ]
+          % Shared memory / buffer in center
+          \node[pool] (M) at (0, 0) {\textbf{Shared Context \& Memory}\\ \tiny Short-term buffer + long-term RAG\\ \tiny (interaction history only, no external input)};
+
+          % Three LLM agents positioned relative to memory pool
+          \node[agent, above=0.55cm of M] (A) {LLM Agent A\\[-1pt]\tiny\color{mutedgray}(Instance 1)};
+          \node[agent, below left=0.45cm and -0.45cm of M] (B) {LLM Agent B\\[-1pt]\tiny\color{mutedgray}(Instance 2)};
+          \node[agent, below right=0.45cm and -0.45cm of M] (C) {LLM Agent C\\[-1pt]\tiny\color{mutedgray}(Instance 3)};
+
+          % Cyclic interaction arrows curving outside M
+          \draw[msg] (A.west) to[bend right=25] (B.north west);
+          \draw[msg] (B.south east) to[bend right=18] (C.south west);
+          \draw[msg] (C.north east) to[bend right=25] (A.east);
+
+          % Connections to memory
+          \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, tealaccent, thin] (A) -- (M);
+          \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, tealaccent, thin] (B) -- (M);
+          \draw[{Stealth[length=3pt]}-{Stealth[length=3pt]}, tealaccent, thin] (C) -- (M);
+
+          % Closed-loop badge
+          \node[draw=crimsonwarn!60, fill=crimsonsoft, rounded corners=2pt, font=\tiny\bfseries, text=crimsonwarn, text width=5.4cm, align=center, inner xsep=4pt, inner ysep=2pt, below=1.25cm of M]
+            {Inference-Only Closed Loop: Fixed weights, 200--1,000 rounds};
+        \end{tikzpicture}
+
+        \vspace{0.05em}
+        \raggedright\scriptsize
+        Three LLM instances take turns generating utterances conditioned on shared history, with no external exchange (an automated referee handles routing only).
+      \end{cardbox}
+    \end{column}
+
+    % Right: Concrete Task Example aligned with Starship
+    \begin{column}{0.51\textwidth}
+      \begin{cardbox}[tealaccent]{Task Example: Open-Ended Starship Ideation}
+        \scriptsize
+        \textbf{Task Setup}: Given $I_0$ (\textit{``Let's build a star ship!''}), three LLM agents interact freely with no fixed target or reward.
+        \vspace{0.2em}
+        \begin{tcolorbox}[enhanced, colback=white, colframe=bordergray, boxrule=0.5pt, arc=2pt, left=8pt, right=8pt, top=3pt, bottom=3pt, boxsep=1pt]
+          \tiny
+          \textbf{\color{navyprimary}Early Round:}
+          \textbf{A}: \textit{``Let's envision a gleaming \textbf{celestial vessel}...''} \quad
+          \textbf{B}: \textit{``A radiant \textbf{star-bound ark} in the \textbf{cosmos}...''} \quad
+          \textbf{C}: \textit{``An \textbf{astral galleon} sailing \textbf{starlight}...''}
+          \vspace{0.2em}
+          \hrule
+          \vspace{0.2em}
+          \textbf{\color{navyprimary}Late Round (500+):}
+          \textbf{A}: \textit{``Our luminous \textbf{cosmic cruiser} glides across \textbf{nebulae}...''} \quad
+          \textbf{B}: \textit{``This ethereal \textbf{stellar craft} shimmers in the \textbf{void}...''} \quad
+          \textbf{C}: \textit{``A majestic \textbf{galactic ship} among \textbf{eternal stars}...''}
+        \end{tcolorbox}
+        \vspace{0.1em}
+        \scriptsize\color{mutedgray}
+        Observation: New synonyms keep appearing (\textit{vessel, ark, galleon, cruiser, craft}), yet all outputs stay locked in poetic rephrasing without building any real subsystems.
+      \end{cardbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.15em}
+
+  \begin{plainnote}[navyprimary]
+    \footnotesize
+    \textbf{Key question from this setup}: Without outside tools or human nudges, does a closed-loop multi-LLM chat grow new ideas, or keep spinning around the same ones?
+  \end{plainnote}
+\end{frame}

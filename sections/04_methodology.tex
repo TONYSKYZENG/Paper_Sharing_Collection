@@ -1,0 +1,122 @@
+% =============================================================================
+% Section 4: Methodology
+% =============================================================================
+\section{Methodology}
+
+% -----------------------------------------------------------------------------
+% Methodology Slide 1: Closed-Loop Simulation & Models
+% -----------------------------------------------------------------------------
+\begin{frame}{Methodology (1/3): Closed-Loop Simulation \& Models}
+  \vspace{-0.22cm}
+  \begin{columns}[T, totalwidth=\textwidth]
+    % Left: Simulation Environment
+    \begin{column}{0.485\textwidth}
+      \begin{cardbox}[navyprimary]{Closed-Loop Simulation Setup}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Triadic Agents}: 3 LLM instances take turns in randomized order with fixed weights (default $T=0.9$, max 200 tokens/turn).
+          \item \textbf{Routing Referee}: GPT-4-mini (deterministic) routes messages and logs metadata, never added to chat context.
+          \item \textbf{Agent Context}: Static instruction + identity profile + short-term buffer + per-agent vector RAG memory.
+          \item \textbf{No External Input}: Zero human feedback, web search, or code tools during the run.
+        \end{itemize}
+      \end{cardbox}
+    \end{column}
+
+    % Right: Models, Scale & Baselines
+    \begin{column}{0.485\textwidth}
+      \begin{cardbox}[tealaccent]{Models, Horizons \& Reference Data}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{6 Primary Models}: GPT-5.6 Terra, Claude Sonnet 5, GPT-5.6 Luna, GPT-4-mini, DeepSeek-V3, Phi-4.
+          \item \textbf{4 Extended Models}: Llama-3-8B-Instruct, Qwen-7B, plus uncensored Cydonia-24B-v4.1 and Noromaid-20B.
+          \item \textbf{Run Lengths}: 200 rounds for all treatments (3 replicates each) and 1,000 rounds for long-horizon runs.
+          \item \textbf{Human Reference}: Topic- and token-matched Reddit comment threads.
+        \end{itemize}
+      \end{cardbox}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.18em}
+  \begin{plainnote}[navyprimary]
+    \scriptsize
+    \textbf{Tasks Tested}: Topic-free open-ended ideation (main), topic-conditioned discussions, and single-LLM monologue ($n=1$) vs. larger groups ($n=3, 5, 10$).
+  \end{plainnote}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Methodology Slide 2: Measuring Surface vs. Semantic Collapse
+% -----------------------------------------------------------------------------
+\begin{frame}{Methodology (2/3): Surface vs. Semantic Metrics}
+  \vspace{-0.22cm}
+  \begin{plainnote}[tealaccent]
+    \scriptsize
+    Every 10-round block of utterances is embedded with \textbf{OpenAI text-embedding-3-large} (mean-pooled and L2-normalized). For all metrics below, \textbf{$\uparrow$ = higher diversity (less collapse)}.
+  \end{plainnote}
+
+  \vspace{0.12em}
+  \begin{columns}[T, totalwidth=\textwidth]
+    \begin{column}{0.485\textwidth}
+      \begin{cardbox}[amberaccent]{Surface-Level Metric}
+        \scriptsize
+        \textbf{Cumulative Lexical Diversity ($\uparrow$)}
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Counts total unique unigrams accumulated from round 1 to round $t$.
+          \item Higher ($\uparrow$) = agents keep using new words.
+        \end{itemize}
+      \end{cardbox}
+
+      \vspace{0.12em}
+      \begin{cardbox}[navyprimary]{Reference-Free Spread}
+        \scriptsize
+        \textbf{Normalized Vendi Score ($\uparrow$)}
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Effective number of distinct meanings inside each 10-round block. Higher ($\uparrow$) = broader meaning spread.
+        \end{itemize}
+      \end{cardbox}
+    \end{column}
+
+    \begin{column}{0.485\textwidth}
+      \begin{cardbox}[crimsonwarn]{Semantic Diversity Metrics}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Within-Run Diversity ($\uparrow$)}: Cosine distance from interval $t$ to interval 1 ($1 - \cos(e_t, e_1)$). Higher ($\uparrow$) = chat moves further from its start.
+          \item \textbf{Cross-Run Diversity ($\uparrow$)}: Mean pairwise cosine distance across 3 independent runs at round $t$. Higher ($\uparrow$) = separate runs explore different regions.
+          \item \textbf{Validation}: Blinded human check on 200 interval pairs, plus adjacent-interval divergence and LDA topics.
+        \end{itemize}
+      \end{cardbox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% Methodology Slide 3: 13 Interventions & Mechanism Probes
+% -----------------------------------------------------------------------------
+\begin{frame}{Methodology (3/3): 13 Interventions \& Mechanism Probes}
+  \vspace{-0.22cm}
+  \begin{columns}[T, totalwidth=\textwidth]
+    % Left: 13 Interventions
+    \begin{column}{0.485\textwidth}
+      \begin{cardbox}[navyprimary]{13 Interventions Tested (200 Rounds Each)}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2.5pt}
+          \item \textbf{Decoding \& Budget}: Varying temperature, max token length, and history-avoidance decoding.
+          \item \textbf{Prompts \& Noise}: Anti-repetition prompts and injecting random noise into context.
+          \item \textbf{Memory \& Scale}: Removing RAG, changing memory packing, $n \in \{1, 3, 5, 10\}$ agents, AutoGen / AgentSociety.
+          \item \textbf{Model \& Training}: Mixed-model teams, uncensored fine-tunes, anti-sycophancy activation steering, and diversity GRPO RL.
+        \end{itemize}
+      \end{cardbox}
+    \end{column}
+
+    % Right: Mechanistic Probes
+    \begin{column}{0.485\textwidth}
+      \begin{cardbox}[crimsonwarn]{Mechanistic Probes (Finding Why)}
+        \scriptsize
+        \begin{itemize}\setlength{\itemsep}{2.5pt}
+          \item \textbf{Token Survival Curves}: Fix top 10\% (head) and bottom 10\% (tail) tokens from early rounds; track survival rate to round 200.
+          \item \textbf{Attention Head Replay}: Measure layer $\times$ head activation shifts in Llama-3-8B-Instruct (induction heads vs. AI-identity heads).
+          \item \textbf{Cultural-Axis Projection}: Track late-minus-early shifts along 8 bipolar cultural axes + frozen model-attribution classifier.
+        \end{itemize}
+      \end{cardbox}
+    \end{column}
+  \end{columns}
+\end{frame}

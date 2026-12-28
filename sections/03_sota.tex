@@ -1,0 +1,100 @@
+% =============================================================================
+% Section 3: Prior Work & Gaps (SOTA)
+% =============================================================================
+\section{Prior Work \& Gaps}
+
+% -----------------------------------------------------------------------------
+% SOTA Slide 1: Multi-Agent Systems & Diversity
+% -----------------------------------------------------------------------------
+\begin{frame}{SOTA (1/2): Multi-Agent Ideation \& Collectives}
+  \vspace{-0.25cm}
+  \begin{cardbox}[navyprimary]{1. Multi-Agent Ideation: Su et al. (ACL 2025), Ueda et al. (SIGDIAL 2025)}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item \textbf{What they did}: Assigned multiple LLMs roles to brainstorm and critique research ideas.
+      \item \textbf{What they missed}: Short, fixed-topic runs (a few turns); never tested free interaction over 200--1,000 rounds.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.08em}
+  \begin{cardbox}[tealaccent]{2. AI Collectives \& Creativity: Lai et al. (ICML 2024), Lin et al. (EMNLP 2025)}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item \textbf{What they did}: Proposed and surveyed how multi-LLM collectives can boost diversity and creativity.
+      \item \textbf{What they missed}: Focused on short-horizon benefits and workflow design, without testing whether diversity holds up in long closed-loop chats.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.08em}
+  \begin{cardbox}[amberaccent]{3. Agent Frameworks: AutoGen (COLM 2024), AgentSociety (2026)}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item \textbf{What they did}: Provided multi-agent chat routing and large-scale social simulation platforms.
+      \item \textbf{What they missed}: Built the infrastructure, without measuring whether long-horizon agent chats expand or collapse in meaning.
+    \end{itemize}
+  \end{cardbox}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SOTA Slide 2: Collapse & Diversity Studies
+% -----------------------------------------------------------------------------
+\begin{frame}{SOTA (2/2): Model Collapse \& Output Diversity}
+  \vspace{-0.25cm}
+  \begin{cardbox}[crimsonwarn]{1. Training-Time Model Collapse: Shumailov et al. (Nature 2024), MAD (ICLR 2024)}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item \textbf{What they did}: Showed that retraining models on their own synthetic outputs erodes tail distributions and degrades quality.
+      \item \textbf{What they missed}: Requires updating model weights across generations; ignores \textbf{inference-only} chat with fixed weights.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.08em}
+  \begin{cardbox}[navyprimary]{2. Single-Shot Homogenization: Doshi \& Hauser (Sci. Adv. 2024), Artificial Hivemind (NeurIPS 2025)}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item \textbf{What they did}: Found that independent LLM runs converge to similar ideas and reduce collective diversity.
+      \item \textbf{What they missed}: Tested one-shot prompts, not multi-turn, multi-agent feedback loops over hundreds of rounds.
+    \end{itemize}
+  \end{cardbox}
+
+  \vspace{0.08em}
+  \begin{cardbox}[tealaccent]{3. Short Multi-Agent Convergence: Maiti et al. (2027), Potter et al. (ICML 2026)}
+    \scriptsize
+    \begin{itemize}\setlength{\itemsep}{1pt}
+      \item \textbf{What they did}: Noted that two interacting LLMs can converge in short conversations.
+      \item \textbf{What they missed}: Small scale and short horizons; no systematic test of interventions (decoding, prompts, RL, steering) or causes.
+    \end{itemize}
+  \end{cardbox}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+% SOTA Slide 3: Summary & Research Questions of This Paper
+% -----------------------------------------------------------------------------
+\begin{frame}{Summary of Prior Work \& Research Questions}
+  \vspace{-0.2cm}
+  \begin{cardbox}[navyprimary]{Where Prior Work Stops}
+    \scriptsize
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{@{}p{0.25\textwidth}p{0.34\textwidth}p{0.35\textwidth}@{}}
+      \toprule
+      \textbf{Line of Work} & \textbf{What It Showed} & \textbf{What Is Missing} \\
+      \midrule
+      Multi-Agent Ideation & Short-run brainstorming \& collectives & No test of closed-loop, goal-free ideation over 200--1,000 rounds \\
+      Training Model Collapse & Retraining on synthetic data shrinks distributions & Assumes weight updates; ignores fixed-weight inference loops \\
+      Single-Shot / Short Chats & One-shot outputs or 2-agent chats look alike & No large-scale check across models, 13 interventions, or causes \\
+      \bottomrule
+    \end{tabular}
+  \end{cardbox}
+
+  \vspace{0.2em}
+
+  \begin{warnbox}[crimsonwarn]{Research Questions of This Paper}
+    \footnotesize
+    In an inference-only, closed-loop multi-LLM system (no external tools or human input):
+    \begin{enumerate}\setlength{\itemsep}{2pt}
+      \item \textbf{Does collapse happen?} Is it robust across 10 foundation models and 200--1,000 rounds?
+      \item \textbf{Can we fix it?} Do 13 interventions (temperature, prompts, memory, uncensored models, steering, diversity RL) restore new ideas?
+      \item \textbf{Why does it happen?} Is it caused by alignment/sycophancy training, or by how autoregressive attention works?
+    \end{enumerate}
+  \end{warnbox}
+\end{frame}

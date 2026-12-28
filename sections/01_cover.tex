@@ -1,0 +1,67 @@
+% =============================================================================
+% Section 1: Cover
+% =============================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture, overlay]
+    % Subtle top accent bar
+    \fill[navyprimary] (current page.north west) rectangle ([yshift=-0.22cm]current page.north east);
+    % Subtle decorative right/bottom geometric accent
+    \fill[tealaccent!8] ([xshift=-3.6cm]current page.south east) -- (current page.south east) -- ([yshift=3.2cm]current page.south east) -- cycle;
+  \end{tikzpicture}
+
+  \vspace{0.5cm}
+  \begin{center}
+    % Venue badge
+    \begin{tcolorbox}[
+      enhanced,
+      hbox,
+      colback=navyprimary!8,
+      colframe=navyprimary!30,
+      boxrule=0.6pt,
+      arc=10pt,
+      left=10pt, right=10pt, top=3pt, bottom=3pt
+    ]
+      \small\bfseries\color{navyprimary} Nature Machine Intelligence (2026) \quad|\quad \normalfont\texttt{doi:10.1038/s42256-026-01345-2}
+    \end{tcolorbox}
+
+    \vspace{0.65cm}
+
+    % Paper Title
+    {\LARGE\bfseries\color{navyprimary}
+      Multi-large language model systems exhibit\\[0.2em]
+      robust semantic collapse
+    \par}
+
+    \vspace{0.75cm}
+
+    % First three authors & affiliations
+    \begin{minipage}{0.92\textwidth}
+      \centering
+      {\large\bfseries\color{slateink}
+        Weiyi Kong$^{1,*}$,\quad Shiyang Lai$^{2,3,*}$,\quad Jinghua Piao$^{4}$%
+      }
+      \hspace{0.4em}{\normalsize\color{mutedgray}(et al.)}
+
+      \vspace{0.45cm}
+
+      \begin{tcolorbox}[
+        enhanced,
+        colback=cardbg,
+        colframe=bordergray,
+        boxrule=0.5pt,
+        arc=4pt,
+        left=10pt, right=10pt, top=6pt, bottom=6pt
+      ]
+        \footnotesize\color{slateink}
+        \begin{tabular}{@{}rl@{}}
+          $^{1}$ & Department of Electrical and Computer Engineering, University of Toronto, Canada \\
+          $^{2}$ & Department of Sociology, University of Chicago, USA \\
+          $^{3}$ & Knowledge Lab, University of Chicago, USA \\
+          $^{4}$ & Department of Electronic Engineering, Tsinghua University, China
+        \end{tabular}
+        \vspace{0.25em}
+        \par\scriptsize\color{mutedgray} $^{*}$Equal contribution. \quad Reading Group Presentation
+      \end{tcolorbox}
+    \end{minipage}
+  \end{center}
+\end{frame}

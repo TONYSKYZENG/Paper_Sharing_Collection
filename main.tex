@@ -1,0 +1,132 @@
+\documentclass[aspectratio=169, 10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% -----------------------------------------------------------------------------
+% Packages & Theme
+% -----------------------------------------------------------------------------
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  positioning,
+  shapes.geometric,
+  calc,
+  fit,
+  backgrounds
+}
+
+% -----------------------------------------------------------------------------
+% Color Palette
+% -----------------------------------------------------------------------------
+\definecolor{navyprimary}{HTML}{1B365D}
+\definecolor{tealaccent}{HTML}{0E7C7B}
+\definecolor{tealsoft}{HTML}{E6F4F3}
+\definecolor{crimsonwarn}{HTML}{B83A2D}
+\definecolor{crimsonsoft}{HTML}{FDF0EE}
+\definecolor{amberaccent}{HTML}{B76E00}
+\definecolor{ambersoft}{HTML}{FFF8EB}
+\definecolor{slateink}{HTML}{2D3748}
+\definecolor{mutedgray}{HTML}{64748B}
+\definecolor{cardbg}{HTML}{F8FAFC}
+\definecolor{bordergray}{HTML}{CBD5E1}
+
+% -----------------------------------------------------------------------------
+% Beamer Styling
+% -----------------------------------------------------------------------------
+\setbeamercolor{normal text}{fg=slateink, bg=white}
+\setbeamercolor{frametitle}{fg=navyprimary, bg=white}
+\setbeamercolor{structure}{fg=navyprimary}
+\setbeamercolor{item}{fg=navyprimary}
+
+\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small, series=\normalfont}
+
+\setbeamertemplate{frametitle}{%
+  \vspace{0.35em}%
+  \begin{beamercolorbox}[wd=\paperwidth, leftskip=0.8cm, rightskip=0.8cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+    \ifx\insertframesubtitle\@empty\else%
+      \hfill{\usebeamerfont{framesubtitle}\color{mutedgray}\insertframesubtitle}%
+    \fi%
+    \vspace{0.25em}\par%
+    {\color{navyprimary!25}\hrule height 0.8pt}%
+  \end{beamercolorbox}%
+  \vspace{-0.2em}%
+}
+
+\setbeamertemplate{footline}{%
+  \ifnum\thepage>1\relax%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.75\paperwidth, ht=2.2ex, dp=1ex, leftskip=0.8cm]{author in head/foot}%
+      \color{mutedgray}\scriptsize Multi-LLM Systems Exhibit Robust Semantic Collapse \hspace{0.5em}|\hspace{0.5em} \insertsectionhead
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.25\paperwidth, ht=2.2ex, dp=1ex, rightskip=0.8cm]{date in head/foot}%
+      \hfill\color{mutedgray}\scriptsize \insertframenumber\ /\ \inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \vskip2pt%
+  \fi%
+}
+
+% -----------------------------------------------------------------------------
+% Card Environments (tcolorbox)
+% -----------------------------------------------------------------------------
+\newtcolorbox{cardbox}[2][navyprimary]{
+  enhanced,
+  colback=cardbg,
+  colframe=#1!45!white,
+  coltitle=white,
+  colbacktitle=#1,
+  fonttitle=\bfseries\small,
+  title={#2},
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt, boxsep=1pt,
+  toptitle=3pt, bottomtitle=3pt
+}
+
+\newtcolorbox{plainnote}[1][navyprimary]{
+  enhanced,
+  colback=#1!5!white,
+  colframe=#1!35!white,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt, boxsep=1pt
+}
+
+\newtcolorbox{warnbox}[2][crimsonwarn]{
+  enhanced,
+  colback=#1!5!white,
+  colframe=#1!70!white,
+  coltitle=#1,
+  colbacktitle=#1!12!white,
+  fonttitle=\bfseries\small,
+  title={#2},
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt, boxsep=1pt,
+  toptitle=3pt, bottomtitle=3pt
+}
+
+% -----------------------------------------------------------------------------
+% Document
+% -----------------------------------------------------------------------------
+\begin{document}
+
+\input{sections/01_cover.tex}
+\input{sections/02_background.tex}
+\input{sections/03_sota.tex}
+\input{sections/04_methodology.tex}
+\input{sections/05_results.tex}
+
+\end{document}
